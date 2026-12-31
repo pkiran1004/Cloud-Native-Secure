@@ -14,7 +14,7 @@ Cloud Native Secure is an independent, local-first security engineering lab for 
 | Capability | What the project implements |
 |---|---|
 | DevSecOps CI | Regression tests, Gitleaks, Semgrep, Checkov, OPA/Conftest, Trivy configuration and dependency/image checks |
-| Supply chain | Separate app and analyst image builds, CycloneDX SBOMs, explicit GHCR publication after passing gates |
+| Supply chain | Separate non-root Alpine-based app and analyst image builds, CycloneDX SBOMs, explicit GHCR publication after passing gates |
 | Kubernetes | Dedicated Kind cluster, non-root containers, resource limits, readiness checks and explicit service accounts |
 | GitOps | Argo CD application pointing to this repository, manual sync to support reviewed changes |
 | Runtime zero-trust lab | Istio Ambient mTLS, allow-listed workload identity and a controlled denied request |
@@ -201,7 +201,7 @@ flowchart LR
 
 The optional publication job is run manually from GitHub Actions using the `publish` input on the main branch. It uses the repository token for GHCR and publishes the exact scanned images. It does not force-push or automatically change manifests. Release promotion should use immutable image digests and a reviewed PR; set the applicable image pull policy and ensure cluster registry access.
 
-**Important:** The security gates are intended to fail closed. Fresh scan databases and third-party tool updates may reveal issues or require remediation. Check workflow logs; do not weaken gates just to make a badge green. Production practices should pin all actions to verified commit SHAs, pin container base image digests, sign artifacts, and use reviewed exception policies.
+**Important:** The security gates are intended to fail closed. The first CI run exposed inherited base-image vulnerabilities; the Dockerfiles now use a smaller Alpine runtime and upgrade available packages without weakening the scan gates. Fresh scan databases and third-party tool updates may reveal issues or require remediation. Check workflow logs; do not weaken gates just to make a badge green. Production practices should pin all actions to verified commit SHAs, pin container base image digests, sign artifacts, and use reviewed exception policies.
 
 ## 6. API endpoints
 
