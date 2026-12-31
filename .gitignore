@@ -1,0 +1,28 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Local Istio CLI
+istio-download.ps1
+istioctl-*-win-amd64.zip
+istioctl-*/
+__pycache__/
+*.pyc
+argocd-sync.json
+mtls-test-patch.json
+
+# Local development and sensitive artifacts
+.venv/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.tar
+*.log
+reports/
+.cns-kubeconfig
+.cns-kubeconfig.*

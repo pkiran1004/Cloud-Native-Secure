@@ -1,0 +1,83 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: security-test-client
+  namespace: cns-demo
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: unauthorized-test-client
+  namespace: cns-demo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: security-test-client
+  namespace: cns-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: security-test-client
+  template:
+    metadata:
+      labels:
+        app: security-test-client
+    spec:
+      serviceAccountName: security-test-client
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: curl
+          image: curlimages/curl:8.16.0
+          command: ["sleep", "2147483647"]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 101
+            runAsGroup: 102
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unauthorized-test-client
+  namespace: cns-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: unauthorized-test-client
+  template:
+    metadata:
+      labels:
+        app: unauthorized-test-client
+    spec:
+      serviceAccountName: unauthorized-test-client
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: curl
+          image: curlimages/curl:8.16.0
+          command: ["sleep", "2147483647"]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 101
+            runAsGroup: 102
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}

@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-security-analyst
+  namespace: ai-security
+  labels:
+    app: ai-security-analyst
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-security-analyst
+  template:
+    metadata:
+      labels:
+        app: ai-security-analyst
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: ai-security-analyst
+          image: cloud-native-secure-analyst:local
+          imagePullPolicy: Never
+          env:
+            - name: PROMETHEUS_URL
+              value: http://prometheus.monitoring.svc.cluster.local:9090
+            - name: OLLAMA_URL
+              value: http://ollama.ai-security.svc.cluster.local:11434
+            - name: OLLAMA_MODEL
+              value: qwen2.5:3b
+          ports:
+            - containerPort: 8001
+          readinessProbe:
+            httpGet: {path: /health, port: 8001}
+          livenessProbe:
+            httpGet: {path: /health, port: 8001}
+            initialDelaySeconds: 5
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 512Mi}

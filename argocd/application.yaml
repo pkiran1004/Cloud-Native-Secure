@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloud-native-secure
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/pkiran1004/Cloud-Native-Secure.git
+    targetRevision: main
+    path: kubernetes/base
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cns-demo
+  # Manual sync by default; avoid accidental live changes while learning.
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=false

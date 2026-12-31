@@ -1,0 +1,45 @@
+CLOUD NATIVE SECURE — QUICK SETUP (WINDOWS / POWERSHELL)
+=====================================================
+1. Install Python 3.12, Git, Docker Desktop (Linux containers), kind, kubectl, Helm.
+   Minimum suggested for the full CPU AI lab: 16 GB system RAM; available
+   Docker memory 8–12 GB. Start with demo mode if your machine has less.
+
+2. Clone the repository:
+   git clone https://github.com/pkiran1004/Cloud-Native-Secure.git
+   cd Cloud-Native-Secure
+
+3. Local dashboard without Kubernetes:
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+   .\.venv\Scripts\python.exe -m pytest -q
+   .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir ai-security --host 127.0.0.1 --port 8001
+
+   Open http://127.0.0.1:8001 . Demo data is synthetic.
+   Stop with Ctrl+C before using the cluster port-forward.
+
+4. Full isolated Kubernetes lab:
+   python scripts/lab.py up --with-ollama --with-grafana --gitops
+   python scripts/lab.py verify
+   python scripts/lab.py status
+   python scripts/lab.py ui
+
+   Open http://127.0.0.1:8001, choose Live cluster, refresh, then Generate AI assessment.
+   Wait at least 15–30 seconds after the controlled test request for Prometheus.
+   If model setup is too slow, first run "python scripts/lab.py up" (no in-cluster LLM).
+
+5. Monitoring, separate terminal:
+   kubectl --kubeconfig .cns-kubeconfig --context kind-cloud-native-secure -n monitoring port-forward --address 127.0.0.1 svc/prometheus 9090:9090
+   kubectl --kubeconfig .cns-kubeconfig --context kind-cloud-native-secure -n monitoring port-forward --address 127.0.0.1 svc/grafana 3000:3000
+   Grafana requires --with-grafana; Prometheus: http://127.0.0.1:9090.
+
+6. Optional screenshot capture (dashboard running):
+   .\.venv\Scripts\python.exe -m pip install playwright
+   .\.venv\Scripts\python.exe -m playwright install chromium
+   .\.venv\Scripts\python.exe scripts/capture_demo.py
+   Images are saved in docs/screenshots.
+
+7. Delete ONLY this lab cluster when finished:
+   python scripts/lab.py down --confirm
+
+For Linux/macOS use ".venv/bin/python" instead of ".\.venv\Scripts\python.exe".
+Read README.md for deployment details, limitations and troubleshooting.

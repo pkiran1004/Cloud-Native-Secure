@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Native Secure | Security Operations</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#111b2d;--border:#24334a;--text:#edf3fb;--muted:#a4b4c9;--accent:#51d8bd;--amber:#ffcc7a;--blue:#7bb6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 73% 0,#13324b 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+header{border-bottom:1px solid var(--border);padding:18px 4vw;display:flex;justify-content:space-between;align-items:center;background:#0c1423dd;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:-.3px}.mark{background:#163c3b;color:var(--accent);border:1px solid #2a665d;border-radius:12px;padding:8px;display:grid;place-items:center;width:42px;height:42px}
+.header-links{display:flex;gap:16px;align-items:center}.header-links a{color:var(--muted);font-size:13px;text-decoration:none}.header-links a:hover{color:white}
+main{max-width:1440px;padding:30px 4vw 40px;margin:auto}.eyebrow{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:700}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}
+h1{font-size:clamp(25px,3vw,38px);line-height:1.12;margin:9px 0;font-weight:650;letter-spacing:-1.5px}h2{font-size:18px;margin:0 0 4px}p{margin:0;color:var(--muted)}small{color:var(--muted)}
+button{font:inherit;font-weight:650;border:1px solid var(--border);background:#17253a;color:var(--text);padding:10px 15px;border-radius:8px;cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--accent);color:#082b28;border-color:transparent}.modes{display:flex;gap:4px;background:#0c1525;border:1px solid var(--border);padding:4px;border-radius:10px;white-space:nowrap}.modes button{border:0;background:transparent;padding:8px 14px;color:var(--muted)}.modes button[aria-pressed=true]{background:#26394e;color:white}
+.notice{border:1px solid #5d4b35;color:#ffd9a1;background:#302619;padding:12px 15px;border-radius:8px;font-size:13px;display:flex;align-items:center;gap:10px;margin-bottom:18px}.notice.live{border-color:#27564e;background:#102b28;color:#b1efde}.notice.error{background:#351f29;border-color:#8d4456;color:#ffc3ce}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 20px}.stat,.panel{border:1px solid var(--border);border-radius:12px;background:linear-gradient(160deg,#152237,#111b2d);box-shadow:0 8px 30px #0002}.stat{padding:18px}.stat .label{font-size:13px;color:var(--muted)}.stat .value{font-size:32px;font-weight:650;letter-spacing:-1px;margin:6px 0;line-height:1.2}.stat .value.word{font-size:23px}.green{color:var(--accent)}.amber{color:var(--amber)}.blue{color:var(--blue)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}.panel{padding:20px;min-width:0}.panel-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:20px}.tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:5px;background:#3e2d1a;color:var(--amber);font-size:11px;font-weight:700;letter-spacing:.3px}.chart{display:grid;gap:16px;margin:5px 0 20px}.chart-entry{display:grid;grid-template-columns:minmax(0,180px) minmax(70px,1fr) 35px;gap:10px;align-items:center}.chart-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#d1deee}.bar-wrap{background:#243247;border-radius:4px;height:15px;overflow:hidden}.bar{background:linear-gradient(90deg,#3ba7ad,#5ae0bc);height:100%;border-radius:4px}.chart-count{text-align:right;font-variant-numeric:tabular-nums}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);text-align:left;padding:11px 9px;border-bottom:1px solid var(--border)}td{padding:12px 9px;border-bottom:1px solid #233146;color:#dce7f4}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.checklist{list-style:none;padding:0;display:grid;gap:14px;margin:16px 0}.checklist li{display:flex;gap:12px;align-items:flex-start}.dot{border:1px solid #387469;background:#163d38;color:var(--accent);padding:2px 7px;border-radius:50%;font-size:12px;flex:none}.checklist strong{font-size:14px}.checklist p{font-size:13px;margin-top:2px}.separator{border:0;border-top:1px solid var(--border);margin:20px 0}.ai-box{padding:14px;border:1px dashed #34536c;background:#10223a;border-radius:8px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.assessment{padding:12px 0;border-bottom:1px solid #293b50}.assessment:last-child{border-bottom:0}.assessment strong{color:var(--text);display:block}.assessment p{margin-top:7px}.footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:24px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{align-items:flex-start;flex-direction:column}.header-links{display:none}}@media(max-width:480px){main{padding:20px 12px}.stat{padding:12px}.stat .value{font-size:25px}.panel{padding:14px}.chart-entry{grid-template-columns:minmax(0,110px) 1fr 26px}.panel-head{flex-direction:column}.stat .value.word{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 3.5 6v6c0 5 4.1 8.5 8.5 10 4.4-1.5 8.5-5 8.5-10V6L12 2Z"/><path d="m8 12 3 3 5-6"/></svg></span>Cloud Native Secure</div><nav class="header-links"><a href="/docs">API documentation</a><a href="https://github.com/pkiran1004/Cloud-Native-Secure">GitHub</a></nav></header>
+<main>
+<section class="intro"><div><span class="eyebrow">Security operations</span><h1>Workload security overview</h1><p>Inspect Istio access denials and investigate evidence with a local AI analyst.</p></div><div class="modes" aria-label="Data source"><button id="demoBtn" aria-pressed="true">Demo data</button><button id="liveBtn" aria-pressed="false">Live cluster</button></div></section>
+<div class="notice" id="notice" role="status">Synthetic demo — example counters only. No cluster or LLM has been queried.</div>
+<section class="stats" aria-label="Security summary">
+<div class="stat"><div class="label">DENY counter sum</div><div class="value amber" id="total">—</div><small>Cumulative, not incident count</small></div>
+<div class="stat"><div class="label">Visible telemetry series</div><div class="value" id="series">—</div><small>Up to 100 highest counters</small></div>
+<div class="stat"><div class="label">Distinct source workloads</div><div class="value" id="sources">—</div><small>From visible evidence</small></div>
+<div class="stat"><div class="label">Transport observed</div><div class="value word green" id="transport">—</div><small>Does not establish denial cause</small></div>
+</section>
+<section class="grid">
+<div class="panel">
+<div class="panel-head"><div><h2>Access denial evidence</h2><p>Counter ranking by source workload</p></div><button id="refresh">Refresh</button></div>
+<div class="chart" id="chart" aria-label="Top source workloads"></div>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Destination</th><th>Result</th><th>Counter</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="toolbar"><button id="export" disabled>Export evidence JSON</button></div>
+</div>
+<div class="panel"><div class="panel-head"><div><h2>AI security analyst</h2><p>Local Ollama · evidence-grounded</p></div><span class="tag" id="modeTag">DEMO</span></div>
+<div class="ai-box" id="analysis" aria-live="polite">Demo mode illustrates the interface only. Connect to a live cluster and Ollama to generate an actual AI assessment.</div>
+<div class="toolbar"><button id="runAI" class="primary" disabled>Generate AI assessment</button></div>
+<hr class="separator">
+<h2>Investigation checklist</h2><ul class="checklist"><li><span class="dot">1</span><div><strong>Validate workload identity</strong><p>Confirm the source owner and the target service.</p></div></li><li><span class="dot">2</span><div><strong>Review access policy</strong><p>Compare Istio authorization rules against intended access.</p></div></li><li><span class="dot">3</span><div><strong>Correlate telemetry</strong><p>Inspect ztunnel logs before drawing conclusions.</p></div></li><li><span class="dot">4</span><div><strong>Require human approval</strong><p>AI is advisory. Changes remain in the GitOps workflow.</p></div></li></ul>
+</div>
+</section>
+<div class="footer"><span>Cloud Native Secure · Local security engineering lab</span><span id="stamp">Waiting for evidence</span></div>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let mode='demo', evidence=[], payload=null, loading=false, analyzing=false;
+function text(id,value){el(id).textContent=value}
+function notice(message,type=''){el('notice').className='notice '+type;text('notice',message)}
+function node(tag,value,className){const item=document.createElement(tag);if(value!==undefined)item.textContent=value;if(className)item.className=className;return item}
+function controls(){el('refresh').disabled=loading||analyzing;el('demoBtn').disabled=loading||analyzing;el('liveBtn').disabled=loading||analyzing;el('runAI').disabled=mode!=='live'||!evidence.length||loading||analyzing;el('export').disabled=!payload||loading}
+function render(){const total=evidence.reduce((n,x)=>n+x.denied_connections,0);text('total',total.toLocaleString());text('series',evidence.length);text('sources',new Set(evidence.map(x=>x.source_workload)).size);
+const protocols=[...new Set(evidence.map(x=>x.security_protocol))];text('transport',protocols.length===1?(protocols[0]==='mutual_tls'?'mTLS':protocols[0]):protocols.length?'Mixed':'—');
+const counts={}; for(const x of evidence)counts[x.source_workload]=(counts[x.source_workload]||0)+x.denied_connections;
+const ranked=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);el('chart').replaceChildren();el('rows').replaceChildren();
+if(!ranked.length)el('chart').append(node('p','No positive DENY counters returned.'));
+for(const [name,count] of ranked){const row=node('div',undefined,'chart-entry');const label=node('span',name,'chart-label');label.title=name;const track=node('div',undefined,'bar-wrap');const bar=node('div',undefined,'bar');bar.style.width=(count/ranked[0][1]*100)+'%';track.append(bar);row.append(label,track,node('span',count,'chart-count'));el('chart').append(row)}
+for(const x of evidence){const tr=node('tr');tr.append(node('td',x.source_workload),node('td',x.destination_workload));const status=node('td');status.append(node('span','DENY','tag'));tr.append(status,node('td',x.denied_connections));el('rows').append(tr)}
+text('stamp','Evidence loaded · '+new Date().toLocaleTimeString());controls()}
+async function request(url,opts={}){const r=await fetch(url,opts);let data;try{data=await r.json()}catch{throw Error('Unexpected server response')}if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Request failed');return data}
+async function load(next){mode=next;loading=true;evidence=[];payload=null;controls();el('demoBtn').setAttribute('aria-pressed',mode==='demo');el('liveBtn').setAttribute('aria-pressed',mode==='live');text('modeTag',mode==='demo'?'DEMO':'LIVE');text('analysis',mode==='demo'?'Demo mode illustrates the interface only. Connect to a live cluster and Ollama to generate an actual AI assessment.':'Generate a structured, advisory assessment for up to three highest-counter evidence series.');
+try{notice('Loading '+mode+' evidence…');payload=await request(mode==='demo'?'/demo/evidence':'/evidence/denied-connections');evidence=Array.isArray(payload.findings)?payload.findings:[];render();notice(mode==='demo'?'Synthetic demo — example counters only. No cluster or LLM has been queried.':'Live Prometheus evidence · Counters are cumulative; denials are not proof of compromise.',mode==='demo'?'':'live')}catch(e){render();notice(e.message,'error');text('stamp','Evidence unavailable')}finally{loading=false;controls()}}
+el('demoBtn').onclick=()=>load('demo');el('liveBtn').onclick=()=>load('live');el('refresh').onclick=()=>load(mode);
+el('export').onclick=()=>{if(!payload)return;const blob=new Blob([JSON.stringify({mode,exported_at:new Date().toISOString(),...payload},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=node('a');a.href=url;a.download='cns-'+mode+'-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+el('runAI').onclick=async()=>{if(mode!=='live'||!evidence.length)return;analyzing=true;controls();text('analysis','Analyzing current evidence with Ollama. This can take a few minutes.');try{const data=await request('/ai/analyze-denied-connections',{method:'POST'});el('analysis').replaceChildren();el('analysis').append(node('p',data.message||('Model: '+data.llm_model+' · '+data.findings.length+' assessed series')));for(const item of data.findings){const box=node('div',undefined,'assessment');box.append(node('strong',item.finding),node('p','Severity: '+item.severity+' · Confidence: '+item.confidence),node('p',item.impact),node('p',item.recommended_action));el('analysis').append(box)}}catch(e){text('analysis','AI assessment unavailable: '+e.message)}finally{analyzing=false;controls()}};
+load('demo');
+</script>
+</body></html>
