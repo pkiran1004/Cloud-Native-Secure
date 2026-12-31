@@ -107,3 +107,19 @@ def test_ai_limit_and_evidence_grounding(monkeypatch):
     assert result["findings"][0]["severity"] == "LOW"
     assert "does not establish" in result["findings"][0]["impact"]
     assert "authorized review" in result["findings"][0]["recommended_action"]
+
+
+def test_http_requires_explicit_lab_opt_in(monkeypatch):
+    monkeypatch.setenv("PROMETHEUS_URL", "http://localhost:9090")
+    monkeypatch.delenv("CNS_ALLOW_LOCAL_HTTP", raising=False)
+    with pytest.raises(RuntimeError, match="use HTTPS"):
+        main.configured_endpoint("PROMETHEUS_URL", "https://localhost:9090", {"localhost"})
+
+
+def test_lab_http_only_allows_trusted_hosts(monkeypatch):
+    monkeypatch.setenv("CNS_ALLOW_LOCAL_HTTP", "true")
+    monkeypatch.setenv("PROMETHEUS_URL", "http://localhost:9090")
+    assert main.configured_endpoint("PROMETHEUS_URL", "https://localhost:9090", {"localhost"}) == "http://localhost:9090"
+    monkeypatch.setenv("PROMETHEUS_URL", "http://example.com:9090")
+    with pytest.raises(RuntimeError, match="use HTTPS"):
+        main.configured_endpoint("PROMETHEUS_URL", "https://localhost:9090", {"localhost"})

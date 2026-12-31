@@ -24,6 +24,8 @@ spec:
           image: cloud-native-secure-analyst:local
           imagePullPolicy: Never
           env:
+            - name: CNS_ALLOW_LOCAL_HTTP
+              value: "true"
             - name: PROMETHEUS_URL
               value: http://prometheus.monitoring.svc.cluster.local:9090
             - name: OLLAMA_URL

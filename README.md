@@ -58,7 +58,7 @@ These are **rendered transcripts of actual local test and FastAPI TestClient out
 
 | Check | Status at adaptation |
 |---|---|
-| Python regression + API + manifest assertions | 19 passed; two dependency deprecation warnings |
+| Python regression + API + manifest assertions | 21 passed; two dependency deprecation warnings |
 | Python compilation | Passed |
 | YAML parsing | Passed |
 | Dashboard desktop/mobile browser capture | Capture script provided; browser unavailable in the validation environment |
@@ -215,6 +215,8 @@ The optional publication job is run manually from GitHub Actions using the `publ
 | POST | `/ai/analyze-denied-connections` | Schema-checked local LLM assessment |
 | POST | `/analyze` | Legacy unverified caller-supplied finding analysis |
 | GET | `/docs` | OpenAPI documentation |
+
+Backend connection defaults require HTTPS. The dedicated local Kind deployment explicitly opts in to HTTP via `CNS_ALLOW_LOCAL_HTTP=true` only for allowlisted cluster-only service names; local manual integrations may use the documented localhost addresses. The lab HTTP channel is not suitable for sensitive or production traffic.
 
 The analyst is an advisory service; it has no Kubernetes write capability, and does not disable authorization policies or automatically execute model recommendations.
 

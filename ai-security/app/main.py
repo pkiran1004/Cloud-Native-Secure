@@ -3,6 +3,7 @@ import json
 import os
 import math
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Literal
 
 import requests
@@ -19,14 +20,30 @@ app = FastAPI(
     version="1.0.0",
 )
 
-PROMETHEUS_URL = os.getenv(
+def configured_endpoint(name: str, default: str, allowed_lab_hosts: set[str]) -> str:
+    """Require TLS unless a trusted local-lab endpoint is explicitly opted in."""
+    value = os.getenv(name, default).rstrip("/")
+    parsed = urlsplit(value)
+    if not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path:
+        raise RuntimeError(f"{name} must be a base URL without credentials, path or query")
+    if parsed.scheme == "https":
+        return value
+    allow_http = os.getenv("CNS_ALLOW_LOCAL_HTTP", "false").lower() == "true"
+    if parsed.scheme == "http" and allow_http and parsed.hostname in allowed_lab_hosts:
+        return value
+    raise RuntimeError(f"{name}: use HTTPS or explicitly opt in to an allowlisted local lab endpoint")
+
+
+PROMETHEUS_URL = configured_endpoint(
     "PROMETHEUS_URL",
-    "http://prometheus.monitoring.svc.cluster.local:9090",
+    "https://prometheus.monitoring.svc.cluster.local:9090",
+    {"prometheus.monitoring.svc.cluster.local", "localhost", "127.0.0.1"},
 )
-OLLAMA_URL = os.getenv(
+OLLAMA_URL = configured_endpoint(
     "OLLAMA_URL",
-    "http://host.docker.internal:11434",
-).rstrip("/")
+    "https://ollama.ai-security.svc.cluster.local:11434",
+    {"ollama.ai-security.svc.cluster.local", "localhost", "127.0.0.1", "host.docker.internal"},
+)
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 
 PROMETHEUS_TIMEOUT = 5
